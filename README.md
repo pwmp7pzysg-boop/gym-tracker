@@ -1,0 +1,52 @@
+# Setline
+
+A quick, private workout tracker. Start a workout, add exercises, log sets, finish, and watch your progress over time. Built with Next.js (App Router) and TypeScript.
+
+No account, backend, database, or API key: everything runs in your browser.
+
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+Other scripts:
+
+| Command             | What it does                             |
+| ------------------- | ---------------------------------------- |
+| `npm run lint`      | ESLint                                   |
+| `npm run typecheck` | Generates Next route types, then `tsc`   |
+| `npm run build`     | Production build                         |
+| `npm start`         | Serves the production build              |
+
+## Where your data lives
+
+- All workouts, custom exercises, settings, and any workout in progress are saved in this browser's `localStorage` under the key `setline.data`.
+- The in-progress workout is saved on every change, so a refresh or closed tab doesn't lose it.
+- Data does **not** sync between browsers or devices, and clearing site data for the app deletes it.
+- The stored format is versioned (`version: 1`) and validated on load. If saved data can't be read, the app keeps the original under a separate `setline.data.unreadable.<timestamp>` key, tells you, and starts fresh instead of overwriting it.
+- If the browser blocks storage (for example some private modes), the app says so and works in memory only.
+
+## Back up and move your workouts
+
+1. Open **Settings → Export backup**. This downloads `setline-backup-YYYY-MM-DD.json`.
+2. In the other browser (or after clearing data), open **Settings → Import backup** and pick that file.
+
+Imports are fully validated before anything changes. If you already have data, you're asked to confirm before it is replaced.
+
+## Units
+
+Switch between kg and lb in Settings. Every set stores the weight and unit it was entered in; switching only changes how weights are displayed (converted values are rounded to 0.1), so the original numbers are never altered.
+
+## Project layout
+
+```
+src/app/          Routes: Today (/), /workout, /history, /history/[id], /progress, /settings
+src/components/   Shell, set rows, exercise editor and picker, dialogs, progress chart
+src/lib/          Types, storage store, validation, stats, units, built-in exercises
+```
