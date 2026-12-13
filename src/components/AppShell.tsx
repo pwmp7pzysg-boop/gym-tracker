@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { actions, useStore } from "@/lib/store";
-import { IconBolt, IconHistory, IconProgress, IconSettings, IconToday, IconX } from "./icons";
+import { IconBolt, IconCard, IconHistory, IconProgress, IconSettings, IconToday, IconX } from "./icons";
 
 const NAV = [
   { href: "/", label: "Today", Icon: IconToday },
   { href: "/history", label: "History", Icon: IconHistory },
   { href: "/progress", label: "Progress", Icon: IconProgress },
+  { href: "/membership", label: "Membership", Icon: IconCard },
   { href: "/settings", label: "Settings", Icon: IconSettings },
 ];
 

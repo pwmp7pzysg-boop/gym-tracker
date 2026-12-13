@@ -39,6 +39,12 @@ Other scripts:
 
 Imports are fully validated before anything changes. If you already have data, you're asked to confirm before it is replaced.
 
+## Demo memberships
+
+The **Membership** page shows three fictional plans (Basic 15 KWD, Plus 25 KWD, Premium 40 KWD per month). "Try this plan" asks for confirmation, then activates the plan locally; you can switch plans or cancel at any time.
+
+This is entirely simulated: there is no payment form, card entry, payment provider, or charge. The selected plan is stored in `localStorage` under its own key, `setline.membership`, separate from workout data, so membership changes never touch workouts and are not part of the backup file. Workout logging, history, and progress work the same with or without a plan.
+
 ## Units
 
 Switch between kg and lb in Settings. Every set stores the weight and unit it was entered in; switching only changes how weights are displayed (converted values are rounded to 0.1), so the original numbers are never altered.
@@ -46,7 +52,7 @@ Switch between kg and lb in Settings. Every set stores the weight and unit it wa
 ## Project layout
 
 ```
-src/app/          Routes: Today (/), /workout, /history, /history/[id], /progress, /settings
+src/app/          Routes: Today (/), /workout, /history, /history/[id], /progress, /membership, /settings
 src/components/   Shell, set rows, exercise editor and picker, dialogs, progress chart
-src/lib/          Types, storage store, validation, stats, units, built-in exercises
+src/lib/          Types, storage store, validation, stats, units, built-in exercises, demo memberships
 ```

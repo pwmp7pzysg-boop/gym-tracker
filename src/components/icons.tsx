@@ -81,3 +81,9 @@ export const IconSearch = (p: P) => (
     <path d="M20 20l-4-4" />
   </svg>
 );
+export const IconCard = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+    <path d="M3 10h18M7 15h4" />
+  </svg>
+);
