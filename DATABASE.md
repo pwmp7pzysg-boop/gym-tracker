@@ -31,3 +31,15 @@ The exact SQL is in [`supabase/01_create_table.sql`](supabase/01_create_table.sq
 ### What's not included (on purpose)
 
 No website changes, no login, and no other tables. The website still saves workouts in the browser; this table is a separate first step.
+
+## The rows
+
+Three exercises from this week, added on 13 Dec 2026. `id`, `created_at` and `completed` filled themselves in.
+
+| id | workout_date | exercise | muscle_group | sets | reps | weight_kg | completed | notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-10 | Deadlift | Back | 3 | 5 | 100.00 | true | (empty) |
+| 2 | 2026-12-12 | Back Squat | Legs | 3 | 8 | 80.00 | true | (empty) |
+| 3 | 2026-12-13 | Bench Press | Chest | 4 | 10 | 60.00 | true | (empty) |
+
+The SQL is in [`supabase/02_insert_rows.sql`](supabase/02_insert_rows.sql).
