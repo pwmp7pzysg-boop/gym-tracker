@@ -24,6 +24,16 @@ Other scripts:
 | `npm run build`     | Production build                         |
 | `npm start`         | Serves the production build              |
 
+## Supabase (connected, not yet syncing)
+
+The app is linked to a Supabase project through two environment variables, so cloud sync can be added later. Workouts are still stored only in the browser; nothing is sent to Supabase yet.
+
+1. Copy `.env.example` to `.env.local`.
+2. Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase: Project Settings → API). Use the **public** anon/publishable key only, never the `service_role` or secret key.
+3. Restart `npm run dev`, then use **Settings → Cloud connection → Check connection**.
+
+`.env.local` is git-ignored. The client lives in `src/lib/supabase.ts`.
+
 ## Where your data lives
 
 - All workouts, custom exercises, settings, and any workout in progress are saved in this browser's `localStorage` under the key `setline.data`.

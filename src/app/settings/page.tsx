@@ -7,6 +7,7 @@ import { parseAppData } from "@/lib/validate";
 import { plural, toDateInput } from "@/lib/format";
 import type { AppData, BackupFile, Unit } from "@/lib/types";
 import { ConfirmDialog } from "@/components/Modal";
+import { checkSupabaseConnection, isSupabaseConfigured, supabaseUrl } from "@/lib/supabase";
 
 const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
 
@@ -24,6 +25,14 @@ function SettingsPageContent() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<AppData | null>(null);
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+
+  const [cloud, setCloud] = useState<{ state: "idle" | "checking" | "ok" | "error"; text?: string }>({ state: "idle" });
+
+  const checkCloud = async () => {
+    setCloud({ state: "checking" });
+    const r = await checkSupabaseConnection();
+    setCloud(r.ok ? { state: "ok", text: "Connected to Supabase." } : { state: "error", text: r.reason });
+  };
 
   const hasData = data.sessions.length > 0 || data.customExercises.length > 0 || data.draft !== null;
 
@@ -133,6 +142,29 @@ function SettingsPageContent() {
             }}
           />
         </div>
+      </section>
+
+      <section className="card stack" aria-labelledby="cloud-title">
+        <div className="settings-row">
+          <h2 id="cloud-title" style={{ fontSize: 17 }}>
+            Cloud connection
+          </h2>
+          <span className={`pill ${cloud.state === "ok" ? "status-active" : "status-none"}`}>
+            {cloud.state === "ok" ? "Connected" : isSupabaseConfigured ? "Set up" : "Not set up"}
+          </span>
+        </div>
+        <p className="muted small">
+          {supabaseUrl ? `Supabase project: ${supabaseUrl.replace(/^https?:\/\//, "")}. ` : ""}
+          Linked for future syncing. Your workouts are still saved only in this browser.
+        </p>
+        {cloud.text && (
+          <p className="small" role="status" style={{ color: cloud.state === "error" ? "var(--danger)" : "var(--success)", fontWeight: 600 }}>
+            {cloud.text}
+          </p>
+        )}
+        <button className="btn btn-secondary" style={{ alignSelf: "flex-start" }} onClick={checkCloud} disabled={cloud.state === "checking"}>
+          {cloud.state === "checking" ? "Checking…" : "Check connection"}
+        </button>
       </section>
 
       <ConfirmDialog
