@@ -43,3 +43,31 @@ Three exercises from this week, added on 13 Dec 2026. `id`, `created_at` and `co
 | 3 | 2026-12-13 | Bench Press | Chest | 4 | 10 | 60.00 | true | (empty) |
 
 The SQL is in [`supabase/02_insert_rows.sql`](supabase/02_insert_rows.sql).
+
+## Two questions I asked my data
+
+The SQL is in [`supabase/03_questions.sql`](supabase/03_questions.sql). Both were run on 13 Dec 2026.
+
+### 1. Which exercise did I lift the most weight on?
+
+Sort every row by `weight_kg`, heaviest first, and keep the top one.
+
+**Answer:** **Deadlift, 100 kg** (3 sets × 5 reps, on 10 Dec).
+
+Check it in the Table Editor: sort `weight_kg` descending. Deadlift (100) is on top, then Back Squat (80), then Bench Press (60).
+
+### 2. What did I do in today's workout?
+
+Keep only the rows where `workout_date` is today.
+
+**Answer (today = 13 Dec 2026):** **Bench Press, Chest, 4 sets × 10 reps at 60 kg.** That's the only exercise logged today.
+
+Check it in the Table Editor: filter `workout_date` equals `2026-12-13`. One row, Bench Press.
+
+Note: "today" comes from the database clock, which uses UTC. Kuwait is 3 hours ahead, so between midnight and 3 am Kuwait time the database still thinks it's yesterday.
+
+## The SQL in simple words
+
+- **`CREATE TABLE`** (file 01) builds the empty table: its name, its columns, each column's type, and the rules.
+- **`INSERT`** (file 02) adds the three rows.
+- **`SELECT`** (file 03) reads rows back. `ORDER BY` sorts them, `WHERE` filters them and `LIMIT` keeps only the first few.
