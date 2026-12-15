@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { AccountSettings } from "@/components/AccountSettings";
 import { Ready } from "@/components/Ready";
 import { useRef, useState } from "react";
 import { actions, useStore } from "@/lib/store";
@@ -91,6 +93,8 @@ function SettingsPageContent() {
         </div>
       )}
 
+      <AccountSettings />
+
       <section className="card stack" aria-labelledby="units-title">
         <div className="settings-row">
           <div>
@@ -115,7 +119,7 @@ function SettingsPageContent() {
         </h2>
         <p className="muted">
           {store.persistent
-            ? "Workouts are stored only in this browser on this device. There's no account or cloud copy, so clearing site data removes them. Export a backup file to keep a copy or move your workouts to another browser."
+            ? "Workouts are stored in this browser on this device, so clearing site data removes them. Export a backup file to keep a copy or move your workouts to another browser."
             : "This browser isn't allowing storage, so workouts last only until this tab closes. Export a backup to keep them."}
         </p>
         <p className="small muted num">
@@ -155,7 +159,7 @@ function SettingsPageContent() {
         </div>
         <p className="muted small">
           {supabaseUrl ? `Supabase project: ${supabaseUrl.replace(/^https?:\/\//, "")}. ` : ""}
-          Linked for future syncing. Your workouts are still saved only in this browser.
+          Used for accounts, videos and the community.
         </p>
         {cloud.text && (
           <p className="small" role="status" style={{ color: cloud.state === "error" ? "var(--danger)" : "var(--success)", fontWeight: 600 }}>
@@ -166,6 +170,10 @@ function SettingsPageContent() {
           {cloud.state === "checking" ? "Checking…" : "Check connection"}
         </button>
       </section>
+
+      <Link href="/membership" className="btn btn-secondary">
+        Demo memberships
+      </Link>
 
       <ConfirmDialog
         open={pending !== null}

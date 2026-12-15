@@ -87,3 +87,15 @@ export const IconCard = (p: P) => (
     <path d="M3 10h18M7 15h4" />
   </svg>
 );
+export const IconVideo = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="3" y="6" width="12.5" height="12" rx="2.5" />
+    <path d="M15.5 10.5l5-3v9l-5-3" />
+  </svg>
+);
+export const IconPeople = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 19.5c.6-3.4 3.200-5.500 6.500-5.500s5.900 2.100 6.500 5.500M15.500 4.900a3.500 3.500 0 0 1 0 6.200M18 14.500c2 .8 3.200 2.600 3.500 5" />
+  </svg>
+);

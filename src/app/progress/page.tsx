@@ -68,6 +68,10 @@ function Progress() {
         <h1>Progress</h1>
       </div>
 
+      <Link href="/achievements" className="btn btn-secondary btn-block">
+        Achievements and reports
+      </Link>
+
       <div className="stack" style={{ gap: 8 }}>
         <label className="label" htmlFor="exercise-select">
           Exercise

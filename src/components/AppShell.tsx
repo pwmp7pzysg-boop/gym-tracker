@@ -4,13 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { actions, useStore } from "@/lib/store";
-import { IconBolt, IconCard, IconHistory, IconProgress, IconSettings, IconToday, IconX } from "./icons";
+import { IconBolt, IconCard, IconHistory, IconPeople, IconProgress, IconSettings, IconToday, IconVideo, IconX } from "./icons";
 
 const NAV = [
   { href: "/", label: "Today", Icon: IconToday },
   { href: "/history", label: "History", Icon: IconHistory },
   { href: "/progress", label: "Progress", Icon: IconProgress },
-  { href: "/membership", label: "Membership", Icon: IconCard },
+  { href: "/videos", label: "Videos", Icon: IconVideo },
+  { href: "/community", label: "Community", Icon: IconPeople },
+  { href: "/membership", label: "Membership", Icon: IconCard, desktopOnly: true }, // on phones it's linked from Settings
   { href: "/settings", label: "Settings", Icon: IconSettings },
 ];
 
@@ -62,7 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {!inWorkout && (
         <nav className="tabbar" aria-label="Main">
-          {NAV.map(({ href, label, Icon }) => (
+          {NAV.filter((n) => !n.desktopOnly).map(({ href, label, Icon }) => (
             <Link key={href} href={href} className="tab" aria-current={isActive(pathname, href) ? "page" : undefined}>
               <Icon />
               {label}

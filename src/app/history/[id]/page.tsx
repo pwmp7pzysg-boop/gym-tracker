@@ -12,7 +12,7 @@ import type { Session } from "@/lib/types";
 import { ExerciseEditor, nextSet } from "@/components/ExerciseEditor";
 import { ExercisePicker } from "@/components/ExercisePicker";
 import { ConfirmDialog } from "@/components/Modal";
-import { IconBack, IconPlus, IconTrash } from "@/components/icons";
+import { IconBack, IconPlus, IconTrash, IconVideo } from "@/components/icons";
 
 /** Move a session to another calendar day, keeping its time of day and duration. */
 function withDate(s: Session, ymd: string): Session {
@@ -182,6 +182,10 @@ function SessionPageContent() {
           </div>
         ))}
       </div>
+
+      <Link href={`/videos?session=${encodeURIComponent(session.id)}`} className="btn btn-secondary btn-block">
+        <IconVideo /> Add a video of this workout
+      </Link>
 
       <button className="btn btn-danger-quiet btn-block" onClick={() => setConfirmDelete(true)}>
         <IconTrash /> Delete workout

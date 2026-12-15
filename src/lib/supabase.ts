@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 /**
  * Supabase connection. Only the public (publishable / anon) key belongs here: it is
  * shipped to the browser. Never put the service_role or secret key in a NEXT_PUBLIC_ variable.
- * Workout data still lives in localStorage; nothing is sent to Supabase yet.
+ * Workouts live in localStorage; they are copied to Supabase only when a signed-in user asks for it.
  */
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
@@ -16,7 +16,7 @@ let client: SupabaseClient | null = null;
 /** The shared client, or null until both env variables are set. */
 export function getSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured) return null;
-  client ??= createClient(url, key);
+  client ??= createClient(url, key, { auth: { flowType: "pkce" } });
   return client;
 }
 
